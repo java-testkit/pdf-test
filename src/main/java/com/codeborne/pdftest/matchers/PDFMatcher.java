@@ -24,4 +24,12 @@ abstract class PDFMatcher extends TypeSafeMatcher<PDF> implements SelfDescribing
       description.appendValue(reduceSpaces(text));
     }
   }
+
+  protected void buildExactErrorMessage(Description description, String text, String[] texts) {
+    if (texts.length > 0) {
+      description.appendValueList("", ", ", "", Spaces.concat(text, texts));
+    } else {
+      description.appendValue(text);
+    }
+  }
 }

@@ -14,6 +14,15 @@ public class ContainsTextCaseInsensitiveTest {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));
     assertThat(pdf).containsTextCaseInsensitive("50 quick ideas to improve your user stories");
     assertThat(pdf).containsTextCaseInsensitive("50 quick IDEAS to improve YOUR user STORIES");
+    assertThat(pdf).containsTextCaseInsensitive("50 quiCK", "iDEAS", "STORIES");
+
+    assertThatThrownBy(() ->
+      assertThat(pdf).containsTextCaseInsensitive("50 quick", "ideas", "ooops", "stories"))
+      .isInstanceOf(AssertionError.class)
+      .hasMessageContaining("Expecting actual:")
+      .hasMessageContaining("to contain:")
+      .hasMessageContaining("\"ooops\"")
+      .hasMessageContaining("(ignoring case)");
   }
 
   @Test
