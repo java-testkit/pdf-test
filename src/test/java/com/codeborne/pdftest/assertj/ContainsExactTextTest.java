@@ -19,6 +19,7 @@ public class ContainsExactTextTest {
   public void shouldBeCaseSensitive() throws IOException {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));
     assertThat(pdf).doesNotContainExactText("50 quick ideas");
+    assertThat(pdf).doesNotContainExactText("50 quick ideas", "to break tests");
   }
 
   @Test
@@ -31,12 +32,34 @@ public class ContainsExactTextTest {
   }
 
   @Test
+  public void doesNotContainExactText_errorMessage() throws IOException {
+    PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));
+    assertThatThrownBy(() ->
+      assertThat(pdf).doesNotContainExactText("50 quick", "and dirty", "ideas", "to improve your User", "Stories"))
+      .isInstanceOf(AssertionError.class)
+      .hasMessageContaining("50 Quick Ideas to Improve")
+      .hasMessageContaining("not to contain:")
+      .hasMessageContaining("[\"50 quick\", \"and dirty\", \"ideas\", \"to improve your User\", \"Stories\"]")
+      .hasMessageContaining("but found:")
+      .hasMessageContaining("[\"ideas\", \"Stories\"]");
+  }
+
+  @Test
   public void errorDescription() throws IOException {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("minimal.pdf"));
 
     assertThatThrownBy(() -> assertThat(pdf).containsExactText("Goodbye World"))
       .isInstanceOf(AssertionError.class)
       .hasMessage(String.format("%nExpecting actual:%n  \"Hello World%n\"%nto contain:%n  \"Goodbye World\" "));
+
+    assertThatThrownBy(() -> assertThat(pdf).containsExactText("Hello World", "Goodbye World", "Yippee-ki-yay"))
+      .isInstanceOf(AssertionError.class)
+      .hasMessageContaining("Expecting actual:")
+      .hasMessageContaining("Hello World")
+      .hasMessageContaining("to contain:")
+      .hasMessageContaining("[\"Hello World\", \"Goodbye World\", \"Yippee-ki-yay\"]")
+      .hasMessageContaining("but could not find:")
+      .hasMessageContaining("[\"Goodbye World\", \"Yippee-ki-yay\"]");
   }
 
   @Test

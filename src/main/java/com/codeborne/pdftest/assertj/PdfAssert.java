@@ -7,6 +7,8 @@ import org.assertj.core.internal.Strings;
 
 import java.util.regex.Pattern;
 
+import static com.codeborne.pdftest.Spaces.concat;
+
 public class PdfAssert extends AbstractAssert<PdfAssert, PDF> {
   private final Strings strings = Strings.instance();
 
@@ -26,21 +28,24 @@ public class PdfAssert extends AbstractAssert<PdfAssert, PDF> {
     return this;
   }
 
-  public PdfAssert containsExactText(String substring) {
+  public PdfAssert containsExactText(String text, String... texts) {
     isNotNull();
-    strings.assertContains(info, actual.text, substring);
+    strings.assertContains(info, actual.text, concat(text, texts));
     return this;
   }
 
-  public PdfAssert doesNotContainExactText(String substring) {
+  public PdfAssert doesNotContainExactText(String text, String... texts) {
     isNotNull();
-    strings.assertDoesNotContain(info, actual.text, substring);
+    strings.assertDoesNotContain(info, actual.text, concat(text, texts));
     return this;
   }
 
-  public PdfAssert containsTextCaseInsensitive(String substring) {
+  public PdfAssert containsTextCaseInsensitive(String text, String... texts) {
     isNotNull();
-    strings.assertContainsIgnoringCase(info, Spaces.reduce(actual.text), Spaces.reduce(substring));
+    String actualText = Spaces.reduce(actual.text);
+    for (String expected : Spaces.reduce(text, texts)) {
+      strings.assertContainsIgnoringCase(info, actualText, expected);
+    }
     return this;
   }
 

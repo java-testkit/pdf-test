@@ -12,4 +12,9 @@ public class Spaces {
       .map(Spaces::reduce)
       .toArray(String[]::new);
   }
+
+  public static String[] concat(String text, String... texts) {
+    return Stream.concat(Stream.of(text), Stream.of(texts))
+      .toArray(String[]::new);
+  }
 }

@@ -45,4 +45,25 @@ public class ContainsExactTextTest {
           is("\nExpected: a PDF containing \"Goodbye word\"\n     but: was \"Hello World\n\""));
     }
   }
+
+  @Test
+  public void canAssertThatPdfContainsMultipleTexts() throws IOException {
+    PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));
+    assertThat(pdf, containsExactText("50 Quick", "Ideas", "Gojko Adzic"));
+    assertThat(pdf, not(containsExactText("50 Quick", "IDEAS")));
+    assertThat(pdf, not(containsExactText("50 Quick", "Gojko    Adzic")));
+  }
+
+  @Test
+  public void errorDescriptionForMultipleTexts() throws IOException {
+    PDF pdf = new PDF(getClass().getClassLoader().getResource("minimal.pdf"));
+    try {
+      assertThat(pdf, containsExactText("Hello", "Goodbye"));
+      fail("expected AssertionError");
+    }
+    catch (AssertionError expected) {
+      assertThat(expected.getMessage(),
+          is("\nExpected: a PDF containing \"Hello\", \"Goodbye\"\n     but: was \"Hello World\n\""));
+    }
+  }
 }

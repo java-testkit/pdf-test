@@ -147,14 +147,14 @@ public class PDF {
   public static Matcher<PDF> doesNotContainText(String text, String... texts) {
     return new DoesNotContainText(text, texts);
   }
-  public static Matcher<PDF> containsExactText(String text) {
-    return new ContainsExactText(text);
+  public static Matcher<PDF> containsExactText(String text, String... texts) {
+    return new ContainsExactText(text, texts);
   }
-  public static Matcher<PDF> doesNotContainExactText(String text) {
-    return new DoesNotContainExactText(text);
+  public static Matcher<PDF> doesNotContainExactText(String text, String... texts) {
+    return new DoesNotContainExactText(text, texts);
   }
-  public static Matcher<PDF> containsTextCaseInsensitive(String text) {
-    return new ContainsTextCaseInsensitive(text);
+  public static Matcher<PDF> containsTextCaseInsensitive(String text, String... texts) {
+    return new ContainsTextCaseInsensitive(text, texts);
   }
 
   public static Matcher<PDF> matchesText(String regex) {
