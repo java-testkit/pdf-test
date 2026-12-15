@@ -1,0 +1,5 @@
+rootProject.name = 'pdf-test'
+
+// Compatibility tests: verify that the library works with various test frameworks.
+// These modules are never published.
+include 'tests:testng'
