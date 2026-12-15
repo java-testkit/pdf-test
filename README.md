@@ -50,6 +50,29 @@ public class PDFContainsTextTest {
 }
 ```
 
+## How to use (TestNG)
+
+pdf-test doesn't depend on any test framework, so it works with TestNG (as well as JUnit etc.).
+TestNG has no matchers of its own - use Hamcrest or AssertJ assertions shown above:
+
+```java
+import com.codeborne.pdftest.PDF;
+import org.testng.annotations.Test;
+import static com.codeborne.pdftest.PDF.containsText;
+import static org.hamcrest.MatcherAssert.assertThat;
+
+public class PDFContainsTextTest {
+  @Test
+  public void canAssertThatPdfContainsText() throws IOException {
+    PDF pdf = new PDF(new File("src/test/resources/50quickideas.pdf"));
+    assertThat(pdf, containsText("50 Quick Ideas to Improve your User Stories"));
+  }
+}
+```
+
+Hamcrest and AssertJ are not transitive compile dependencies: add the one you use
+(`org.hamcrest:hamcrest` or `org.assertj:assertj-core`) to your test dependencies.
+See [tests/testng](tests/testng) for a verified example.
 
 ## How to start
 

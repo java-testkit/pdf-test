@@ -1,0 +1,30 @@
+plugins {
+  id 'java'
+}
+
+apply from: "$rootDir/gradle/compilation.gradle"
+
+repositories {
+  mavenCentral()
+}
+
+// Hamcrest and AssertJ are `implementation` dependencies of pdf-test, so (like real users) we declare them ourselves.
+dependencies {
+  testImplementation project(':')
+  testImplementation 'org.testng:testng:7.12.0'
+  testImplementation 'org.hamcrest:hamcrest:3.0'
+  testImplementation 'org.assertj:assertj-core:3.27.7'
+  testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.16'
+}
+
+tasks.named('test') {
+  useTestNG()
+  systemProperties['file.encoding'] = 'UTF-8'
+  testLogging {
+    events 'failed'
+    exceptionFormat = 'full'
+  }
+}
+
+// Reuse PDF fixtures of the main project
+sourceSets.test.resources.srcDir rootProject.file('src/test/resources')

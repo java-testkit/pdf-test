@@ -18,7 +18,7 @@ jobs:
           cache: 'gradle'
           java-version: '17'
       - name: Run tests in Gradle
-        run: ./gradlew clean test --info --rerun-tasks
+        run: ./gradlew clean check --info --rerun-tasks
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

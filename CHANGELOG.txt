@@ -1,6 +1,7 @@
 == Changelog
 
 === 2.1.2 (under construction)
+* Add compatibility tests with TestNG (tests/testng) and document TestNG usage
 * Move GitHub repository to https://github.com/java-testkit/pdf-test
 
 === 2.1.1 (released 27.06.2026)
