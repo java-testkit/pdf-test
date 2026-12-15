@@ -2,7 +2,6 @@ package com.codeborne.pdftest;
 
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.TimeZone;
@@ -16,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 public class PDFInformationTest {
   @Test
-  public void canGetInformationFromPdf() throws IOException, ParseException {
+  public void canGetInformationFromPdf() throws ParseException {
     TimeZone.setDefault(TimeZone.getTimeZone("Europe/Tallinn"));
 
     PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));

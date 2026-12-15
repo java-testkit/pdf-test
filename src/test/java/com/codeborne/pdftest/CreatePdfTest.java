@@ -16,25 +16,25 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 public class CreatePdfTest {
   @Test
-  public void fromFile() throws IOException {
+  public void fromFile() {
     File file = new File("src/test/resources/50quickideas.pdf");
     assertThat(new PDF(file), containsText("50 Quick Ideas"));
   }
 
   @Test
-  public void fromUrl() throws IOException {
+  public void fromUrl() {
     URL url = getClass().getClassLoader().getResource("50quickideas.pdf");
     assertThat(new PDF(url), containsText("50 Quick Ideas"));
   }
 
   @Test
-  public void fromUri() throws URISyntaxException, IOException {
+  public void fromUri() throws URISyntaxException {
     URI uri = getClass().getClassLoader().getResource("50quickideas.pdf").toURI();
     assertThat(new PDF(uri), containsText("50 Quick Ideas"));
   }
 
   @Test
-  public void fromInputStream() throws IOException {
+  public void fromInputStream() {
     InputStream inputStream = getClass().getClassLoader().getResourceAsStream("50quickideas.pdf");
     assertThat(new PDF(inputStream), containsText("50 Quick Ideas"));
   }
@@ -46,25 +46,25 @@ public class CreatePdfTest {
   }
 
   @Test
-  public void fromFileWithPageLimit() throws IOException {
+  public void fromFileWithPageLimit() {
     File file = new File("src/test/resources/50quickideas.pdf");
     assertThat(new PDF(file,1,2), containsText("50 Quick Ideas"));
   }
 
   @Test
-  public void fromUrlWithPageLimit() throws IOException {
+  public void fromUrlWithPageLimit() {
     URL url = getClass().getClassLoader().getResource("50quickideas.pdf");
     assertThat(new PDF(url,1,2), containsText("50 Quick Ideas"));
   }
 
   @Test
-  public void fromUriWithPageLimit() throws URISyntaxException, IOException {
+  public void fromUriWithPageLimit() throws URISyntaxException {
     URI uri = getClass().getClassLoader().getResource("50quickideas.pdf").toURI();
     assertThat(new PDF(uri,1,2), containsText("50 Quick Ideas"));
   }
 
   @Test
-  public void fromInputStreamWithPageLimit() throws IOException {
+  public void fromInputStreamWithPageLimit() {
     InputStream inputStream = getClass().getClassLoader().getResourceAsStream("50quickideas.pdf");
     assertThat(new PDF(inputStream,1,2), containsText("50 Quick Ideas"));
   }

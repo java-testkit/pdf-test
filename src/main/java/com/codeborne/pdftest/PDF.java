@@ -6,8 +6,11 @@ import com.codeborne.pdftest.matchers.ContainsTextCaseInsensitive;
 import com.codeborne.pdftest.matchers.DoesNotContainExactText;
 import com.codeborne.pdftest.matchers.DoesNotContainText;
 import com.codeborne.pdftest.matchers.MatchesText;
+
+import java.net.MalformedURLException;
 import java.net.SocketTimeoutException;
 import java.net.URLConnection;
+
 import org.apache.pdfbox.io.RandomAccessRead;
 import org.apache.pdfbox.io.RandomAccessReadBuffer;
 import org.apache.pdfbox.pdfparser.PDFParser;
@@ -19,7 +22,6 @@ import org.hamcrest.Matcher;
 import java.io.*;
 import java.net.URI;
 import java.net.URL;
-import java.nio.file.Paths;
 import java.util.Calendar;
 import java.util.regex.Pattern;
 
@@ -77,59 +79,96 @@ public class PDF {
     }
   }
 
-  public PDF(File pdfFile) throws IOException {
-    this(pdfFile.getAbsolutePath(), readAllBytes(Paths.get(pdfFile.getAbsolutePath())));
+  public PDF(File pdfFile) {
+    this(pdfFile.getAbsolutePath(), readBytes(pdfFile));
   }
 
-  public PDF(URL url) throws IOException {
+  public PDF(URL url) {
     this(url.toString(), readBytes(url));
   }
 
-  public PDF(URI uri) throws IOException {
-    this(uri.toURL());
+  public PDF(URI uri) {
+    this(toUrl(uri));
   }
 
   public PDF(byte[] content) {
     this("", content);
   }
 
-  public PDF(InputStream inputStream) throws IOException {
+  public PDF(InputStream inputStream) {
     this(readBytes(inputStream));
   }
 
-  public PDF(File pdfFile, int startPage, int endPage) throws IOException {
-    this(pdfFile.getAbsolutePath(), readAllBytes(Paths.get(pdfFile.getAbsolutePath())), startPage, endPage);
+  public PDF(File pdfFile, int startPage, int endPage) {
+    this(pdfFile.getAbsolutePath(), readBytes(pdfFile), startPage, endPage);
   }
 
-  public PDF(URL url, int startPage, int endPage) throws IOException {
+  public PDF(URL url, int startPage, int endPage) {
     this(url.toString(), readBytes(url), startPage, endPage);
   }
 
-  public PDF(URI uri, int startPage, int endPage) throws IOException {
-    this(uri.toURL(), startPage, endPage);
+  public PDF(URI uri, int startPage, int endPage) {
+    this(toUrl(uri), startPage, endPage);
   }
 
   public PDF(byte[] content, int startPage, int endPage) {
     this("", content, startPage, endPage);
   }
 
-  public PDF(InputStream inputStream, int startPage, int endPage) throws IOException {
+  public PDF(InputStream inputStream, int startPage, int endPage) {
     this(readBytes(inputStream), startPage, endPage);
   }
 
-  private static byte[] readBytes(URL url) throws IOException {
+  private static URL toUrl(URI uri) {
+    try {
+      return uri.toURL();
+    }
+    catch (MalformedURLException e) {
+      throw new UncheckedIOException(e.getMessage(), e);
+    }
+  }
+
+  private static byte[] readBytes(File file) {
+    try {
+      return readAllBytes(file.getAbsoluteFile().toPath());
+    }
+    catch (IOException e) {
+      throw new UncheckedIOException(e.getMessage(), e);
+    }
+  }
+
+  private static byte[] readBytes(URL url) {
+    try {
+      return readBytesFromUrl(url);
+    }
+    catch (IOException e) {
+      throw new UncheckedIOException(e.getMessage(), e);
+    }
+  }
+
+  private static byte[] readBytes(InputStream inputStream) {
+    try {
+      return readBytesFromStream(inputStream);
+    }
+    catch (IOException e) {
+      throw new UncheckedIOException(e.getMessage(), e);
+    }
+  }
+
+  private static byte[] readBytesFromUrl(URL url) throws IOException {
     URLConnection connection = url.openConnection();
     connection.setConnectTimeout(URL_CONNECT_TIMEOUT);
     connection.setReadTimeout(URL_READ_TIMEOUT);
 
     try (InputStream inputStream = connection.getInputStream()) {
-      return readBytes(inputStream);
-    } catch (SocketTimeoutException e) {
+      return readBytesFromStream(inputStream);
+    }
+    catch (SocketTimeoutException e) {
       throw new IOException("Timeout while connecting to or reading from the URL: " + url, e);
     }
   }
 
-  private static byte[] readBytes(InputStream inputStream) throws IOException {
+  private static byte[] readBytesFromStream(InputStream inputStream) throws IOException {
     ByteArrayOutputStream result = new ByteArrayOutputStream(2048);
     byte[] buffer = new byte[2048];
 
@@ -144,15 +183,19 @@ public class PDF {
   public static Matcher<PDF> containsText(String text, String... texts) {
     return new ContainsText(text, texts);
   }
+
   public static Matcher<PDF> doesNotContainText(String text, String... texts) {
     return new DoesNotContainText(text, texts);
   }
+
   public static Matcher<PDF> containsExactText(String text, String... texts) {
     return new ContainsExactText(text, texts);
   }
+
   public static Matcher<PDF> doesNotContainExactText(String text, String... texts) {
     return new DoesNotContainExactText(text, texts);
   }
+
   public static Matcher<PDF> containsTextCaseInsensitive(String text, String... texts) {
     return new ContainsTextCaseInsensitive(text, texts);
   }
@@ -160,6 +203,7 @@ public class PDF {
   public static Matcher<PDF> matchesText(String regex) {
     return matchesText(Pattern.compile(regex));
   }
+
   public static Matcher<PDF> matchesText(Pattern regex) {
     return new MatchesText(regex);
   }
