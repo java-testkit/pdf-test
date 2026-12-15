@@ -1,8 +1,11 @@
 == Changelog
 
-=== 2.1.2 (under construction)
-* Add compatibility tests with TestNG (tests/testng) and document TestNG usage
+=== 2.2.0 (15.12.2026)
 * Move GitHub repository to https://github.com/java-testkit/pdf-test
+* PDF constructors no longer throw checked IOException (#155)
+* Support multiple texts in containsExactText, doesNotContainExactText, containsTextCaseInsensitive (#151)
+* Add compatibility tests with TestNG (tests/testng) and document TestNG usage (#154)
+* Bump org.apache.pdfbox:pdfbox from 3.0.7 to 3.0.8 (#116)
 
 === 2.1.1 (released 27.06.2026)
 * Bump org.apache.pdfbox:pdfbox from 3.0.5 to 3.0.7

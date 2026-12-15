@@ -14,7 +14,7 @@ plugins {
 
 group = 'com.codeborne'
 base.archivesName.set('pdf-test')
-version = '2.1.2-SNAPSHOT'
+version = '2.2.0'
 
 defaultTasks 'check', 'publishToMavenLocal'
 
