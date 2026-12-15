@@ -63,7 +63,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 public class PDFContainsTextTest {
   @Test
-  public void canAssertThatPdfContainsText() throws IOException {
+  public void canAssertThatPdfContainsText() {
     PDF pdf = new PDF(new File("src/test/resources/50quickideas.pdf"));
     assertThat(pdf, containsText("50 Quick Ideas to Improve your User Stories"));
   }

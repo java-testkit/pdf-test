@@ -4,7 +4,6 @@ import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.opentest4j.MultipleFailuresError;
 
-import java.io.IOException;
 
 import static com.codeborne.pdftest.PDF.containsExactText;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -13,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 
 public class SoftAssertionsTest {
   @Test
-  public void canUseSoftAssertions() throws IOException {
+  public void canUseSoftAssertions() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("minimal.pdf"));
 
     assertThatThrownBy(() -> {

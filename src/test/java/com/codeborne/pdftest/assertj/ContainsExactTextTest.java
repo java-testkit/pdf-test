@@ -3,27 +3,26 @@ package com.codeborne.pdftest.assertj;
 import com.codeborne.pdftest.PDF;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 
 import static com.codeborne.pdftest.assertj.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class ContainsExactTextTest {
   @Test
-  public void canAssertThatPdfContainsText() throws IOException {
+  public void canAssertThatPdfContainsText() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));
     assertThat(pdf).containsExactText("50 Quick Ideas to Improve your User Stories");
   }
 
   @Test
-  public void shouldBeCaseSensitive() throws IOException {
+  public void shouldBeCaseSensitive() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));
     assertThat(pdf).doesNotContainExactText("50 quick ideas");
     assertThat(pdf).doesNotContainExactText("50 quick ideas", "to break tests");
   }
 
   @Test
-  public void shouldNotIgnoreWhitespaces() throws IOException {
+  public void shouldNotIgnoreWhitespaces() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));
     assertThat(pdf).containsExactText("Gojko Adzic");
     assertThat(pdf).doesNotContainExactText("Gojko       Adzic");
@@ -32,7 +31,7 @@ public class ContainsExactTextTest {
   }
 
   @Test
-  public void doesNotContainExactText_errorMessage() throws IOException {
+  public void doesNotContainExactText_errorMessage() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("50quickideas.pdf"));
     assertThatThrownBy(() ->
       assertThat(pdf).doesNotContainExactText("50 quick", "and dirty", "ideas", "to improve your User", "Stories"))
@@ -45,7 +44,7 @@ public class ContainsExactTextTest {
   }
 
   @Test
-  public void errorDescription() throws IOException {
+  public void errorDescription() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("minimal.pdf"));
 
     assertThatThrownBy(() -> assertThat(pdf).containsExactText("Goodbye World"))
@@ -63,7 +62,7 @@ public class ContainsExactTextTest {
   }
 
   @Test
-  public void errorDescription_as() throws IOException {
+  public void errorDescription_as() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("minimal.pdf"));
 
     assertThatThrownBy(() -> assertThat(pdf).as("The World has changed").containsExactText("Goodbye World"))

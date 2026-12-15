@@ -2,7 +2,6 @@ package com.codeborne.pdftest;
 
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 
 import static com.codeborne.pdftest.PDF.containsText;
 import static org.hamcrest.CoreMatchers.not;
@@ -52,26 +51,26 @@ public class RealWorldExamplesTest {
   }
 
   @Test
-  public void someWeirdPdf_singlePage() throws IOException {
+  public void someWeirdPdf_singlePage() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("PO_11179_1520159715.pdf"));
     assertThat(pdf, containsText("Purchase Order #11179"));
   }
 
   @Test
-  public void someWeirdPdf_multiplePages() throws IOException {
+  public void someWeirdPdf_multiplePages() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("PO_US-14602_1521108736.pdf"));
     assertThat(pdf, containsText("Purchase Order #US-14602"));
   }
 
   @Test
-  public void someWeirdPdf_takeTheFirstPage() throws IOException {
+  public void someWeirdPdf_takeTheFirstPage() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("PO_US-14602_1521108736.pdf"), 1, 1);
     assertThat(pdf, containsText("Purchase Order #US-14602"));
     assertThat(pdf, not(containsText("STANDARD SELECTICA CONTRACT PERFORMANCE MANAGEMENT REPORTS")));
   }
 
   @Test
-  public void someWeirdPdf_takeTheSecondPage() throws IOException {
+  public void someWeirdPdf_takeTheSecondPage() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("PO_US-14602_1521108736.pdf"), 2, 2);
     assertThat(pdf, containsText("STANDARD SELECTICA CONTRACT PERFORMANCE MANAGEMENT REPORTS"));
     assertThat(pdf, not(containsText("Purchase Order #US-14602")));
@@ -79,7 +78,7 @@ public class RealWorldExamplesTest {
   }
 
   @Test
-  public void someWeirdPdf_takeTheFirstAndSecondPage() throws IOException {
+  public void someWeirdPdf_takeTheFirstAndSecondPage() {
     PDF pdf = new PDF(getClass().getClassLoader().getResource("PO_US-14602_1521108736.pdf"), 1, 2);
     assertThat(pdf, containsText("STANDARD SELECTICA CONTRACT PERFORMANCE MANAGEMENT REPORTS"));
     assertThat(pdf, containsText("Purchase Order #US-14602"));
