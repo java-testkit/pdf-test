@@ -14,7 +14,7 @@ dependencies {
   testImplementation 'org.testng:testng:7.12.0'
   testImplementation 'org.hamcrest:hamcrest:3.0'
   testImplementation 'org.assertj:assertj-core:3.27.7'
-  testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.16'
+  testRuntimeOnly 'org.slf4j:slf4j-simple:2.0.20'
 }
 
 tasks.named('test') {
