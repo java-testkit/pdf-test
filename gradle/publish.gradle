@@ -23,32 +23,40 @@ task javadocJar(type: Jar, dependsOn: javadoc) {
   from javadoc.destinationDir
 }
 
-if (project.hasProperty("signing.keyId")) {
-  mavenPublishing {
-    pom {
-      name = "pdf-test"
-      description = "PDF Test: PDF testing library"
-      inceptionYear = "2015"
-      url = "https://github.com/java-testkit/pdf-test"
-      licenses {
-        license {
-          name = "MIT"
-          url = "https://opensource.org/licenses/MIT"
-          distribution = "https://opensource.org/licenses/MIT"
-        }
-      }
-      developers {
-        developer {
-          id = 'asolntsev'
-          name = 'Andrei Solntsev'
-          url = "https://github.com/asolntsev/"
-        }
-      }
-      scm {
-        url = "https://github.com/java-testkit/pdf-test"
-        connection = "scm:git:git://github.com/java-testkit/pdf-test.git"
-        developerConnection = "scm:git:ssh://git@github.com/java-testkit/pdf-test.git"
+mavenPublishing {
+  pom {
+    name = "pdf-test"
+    description = "PDF Test: PDF testing library"
+    inceptionYear = "2015"
+    url = "https://github.com/java-testkit/pdf-test"
+    licenses {
+      license {
+        name = "MIT"
+        url = "https://opensource.org/licenses/MIT"
+        distribution = "https://opensource.org/licenses/MIT"
       }
     }
+    developers {
+      developer {
+        id = 'asolntsev'
+        name = 'Andrei Solntsev'
+        url = "https://github.com/asolntsev/"
+      }
+    }
+    scm {
+      url = "https://github.com/java-testkit/pdf-test"
+      connection = "scm:git:git://github.com/java-testkit/pdf-test.git"
+      developerConnection = "scm:git:ssh://git@github.com/java-testkit/pdf-test.git"
+    }
+  }
+}
+
+// Signing is off by default. Enable with: ./gradlew publish -Psign.artifacts (or -Dsign.artifacts)
+if (project.hasProperty("sign.artifacts") || System.getProperty("sign.artifacts") != null) {
+  mavenPublishing {
+    signAllPublications()
+  }
+  signing {
+    useGpgCmd()
   }
 }
